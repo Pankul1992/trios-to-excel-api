@@ -1,0 +1,14 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Push this repo to GitHub, then on Render: New + -> Blueprint -> pick the repo.
+services:
+  - type: web
+    name: trios-to-excel-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: MAX_UPLOAD_MB
+        value: "100"
+      # Uncomment to require an API key on every request (send it as X-API-Key):
+      # - key: API_KEY
+      #   generateValue: true
